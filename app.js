@@ -33,7 +33,7 @@ async function connectJellyfin(showFeedback=true){
   if(!url||!key){$("serverStatus").textContent="Not connected";if(showFeedback)toast("Enter your Jellyfin URL and API key first.");return;}
   $("serverStatus").textContent="Connecting…";
   try{
-    const headers={ "X-Emby-Token":key };
+    const headers={ "Authorization": `MediaBrowser Token="${key}", Client="NEXUS", Device="Web Browser", DeviceId="nexus-web", Version="0.1.1"` };
     const response=await fetch(url+"/Users",{headers});
     if(!response.ok)throw new Error("Jellyfin returned "+response.status);
     const users=await response.json();const user=state.settings.userId?users.find(u=>u.Id===state.settings.userId):users[0];
