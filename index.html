@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="NEXUS — your games, movies, and shows in one place.">
+  <title>NEXUS — Entertainment, connected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NEXUS home"><span class="brand-mark">N</span><span>NEXUS</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home">Home</button>
+      <button class="nav-link" data-view="games">Games</button>
+      <button class="nav-link" data-view="movies">Movies &amp; TV</button>
+      <button class="nav-link" data-view="downloads">Downloads</button>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button" id="searchToggle" aria-label="Search">⌕</button>
+      <button class="icon-button" id="settingsOpen" aria-label="Settings">⚙</button>
+      <div class="avatar">N</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="pulse"></span> YOUR ENTERTAINMENT HUB</div>
+        <h1>Everything you love.<br><span>One universe.</span></h1>
+        <p>Discover games, explore your library, and pick up where the next adventure begins.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-view="games">▶ &nbsp; Explore games</button>
+          <button class="btn btn-glass" data-view="movies">Browse library <span>→</span></button>
+        </div>
+        <div class="hero-foot"><span class="live-dot"></span> ALL YOUR WORLDS, CONNECTED <span class="hero-line"></span> NEXUS v0.1</div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb-core">N</div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div></div>
+      <div class="hero-shade"></div>
+    </section>
+
+    <section class="status-strip">
+      <div><span class="status-icon">▣</span><span><b>Game library</b><small id="gameCount">Ready to configure</small></span></div>
+      <div><span class="status-icon">▤</span><span><b>Media server</b><small id="serverStatus">Not connected</small></span></div>
+      <div><span class="status-icon">⇩</span><span><b>Downloads</b><small>Direct links supported</small></span></div>
+      <button class="text-button" id="connectQuick">Connect Jellyfin <span>→</span></button>
+    </section>
+
+    <section class="content-section" id="continueSection">
+      <div class="section-heading"><div><div class="section-kicker">PICK UP THE CONTROLLER</div><h2>Featured games</h2></div><button class="see-all" data-view="games">View all <span>→</span></button></div>
+      <div class="card-row" id="featuredGames"></div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-heading"><div><div class="section-kicker">YOUR PERSONAL COLLECTION</div><h2>Movies &amp; series</h2></div><button class="see-all" data-view="movies">Open library <span>→</span></button></div>
+      <div class="media-empty" id="mediaEmpty"><div class="empty-symbol">▤</div><div><h3>Your library is waiting</h3><p>Connect your Jellyfin server to browse your movies and shows here.</p></div><button class="btn btn-outline" id="connectMedia">Connect server</button></div>
+      <div class="card-row hidden" id="mediaItems"></div>
+    </section>
+
+    <section class="content-section" id="downloadsSection">
+      <div class="section-heading"><div><div class="section-kicker">YOUR INSTALLER VAULT</div><h2>Game downloads</h2></div><button class="see-all" data-view="downloads">Browse downloads <span>→</span></button></div>
+      <div class="download-callout"><div class="download-icon">⇩</div><div><h3>Your games, your way.</h3><p>Add links to game installers and archives you own or are authorized to download. NEXUS can organize them; Windows games still need to be extracted and run on your PC.</p></div><button class="btn btn-outline" id="addDownload">＋ Add a download</button></div>
+    </section>
+
+    <section class="content-section hidden" id="viewGames"><div class="section-heading"><div><div class="section-kicker">PLAY SOMETHING NEW</div><h2>All games</h2></div></div><div class="card-row wrap" id="allGames"></div></section>
+    <section class="content-section hidden" id="viewMovies"><div class="section-heading"><div><div class="section-kicker">STREAM FROM YOUR SERVER</div><h2>Movies &amp; TV</h2></div></div><div class="media-empty"><div class="empty-symbol">▤</div><div><h3>Connect your Jellyfin library</h3><p>Use Settings to enter your server address and API key. Your media stays on your server.</p></div><button class="btn btn-outline" id="connectMedia2">Connect server</button></div><div class="card-row wrap hidden" id="allMedia"></div></section>
+    <section class="content-section hidden" id="viewDownloads"><div class="section-heading"><div><div class="section-kicker">INSTALLER VAULT</div><h2>Downloads</h2></div><button class="btn btn-outline" id="addDownload2">＋ Add download</button></div><div class="download-list" id="downloadList"></div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">N</span><span>NEXUS</span></a><span>One universe. Endless possibilities.</span><span class="footer-version">BUILD 0.1.0</span></footer>
+
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <section class="modal">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+      <div class="section-kicker">PERSONALIZE YOUR NEXUS</div><h2>Connection settings</h2>
+      <p class="modal-intro">Connect your Jellyfin server. These settings are stored in this browser only.</p>
+      <label>Jellyfin server URL<input id="serverUrl" type="url" placeholder="http://192.168.1.100:8096"></label>
+      <label>API key<input id="apiKey" type="password" placeholder="Paste your Jellyfin API key"></label>
+      <label>User ID <span class="optional">(optional)</span><input id="userId" type="text" placeholder="Jellyfin user ID"></label>
+      <div class="modal-actions"><button class="btn btn-outline" data-close>Cancel</button><button class="btn btn-primary" id="saveSettings">Save connection</button></div>
+      <p class="tiny-note">For remote access, use your secure HTTPS Jellyfin address. Never share your API key publicly.</p>
+      <div class="divider"></div>
+      <div class="section-kicker">CATALOG MANAGEMENT</div><p class="modal-intro">The starter catalog is stored in this browser. Use the add buttons to enter your own game and download links.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="gameModal"><section class="modal"><button class="modal-close" data-close>×</button><div class="section-kicker">ADD TO YOUR LIBRARY</div><h2>Add a game</h2><label>Game title<input id="gameTitle" placeholder="Game name"></label><label>Short description<input id="gameDesc" placeholder="A quick description"></label><label>Cover image URL<input id="gameImage" placeholder="https://..."></label><label>Game type<select id="gameType"><option value="windows">Windows game / download</option><option value="browser">Browser-playable game</option></select></label><label>Game or download URL<input id="gameUrl" placeholder="https://..."></label><div class="modal-actions"><button class="btn btn-outline" data-close>Cancel</button><button class="btn btn-primary" id="saveGame">Add game</button></div></section></div>
+  <div class="modal-backdrop hidden" id="downloadModal"><section class="modal"><button class="modal-close" data-close>×</button><div class="section-kicker">ADD A DOWNLOAD</div><h2>New download</h2><label>Title<input id="downloadTitle" placeholder="Game title"></label><label>File type<select id="downloadType"><option>.zip</option><option>.rar</option><option>.7z</option><option>.exe</option><option>Other</option></select></label><label>Download URL<input id="downloadUrl" placeholder="https://..."></label><label>Notes<input id="downloadNotes" placeholder="Version, source, install notes"></label><div class="modal-actions"><button class="btn btn-outline" data-close>Cancel</button><button class="btn btn-primary" id="saveDownload">Save download</button></div></section></div>
+
+  <div class="search-panel hidden" id="searchPanel"><input id="searchInput" placeholder="Search games and downloads..." autocomplete="off"><button id="searchClose">×</button><div id="searchResults"></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
