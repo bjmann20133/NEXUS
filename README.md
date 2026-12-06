@@ -49,3 +49,12 @@ The browser must be able to reach the Jellyfin server. If NEXUS and Jellyfin are
 - Richer game detail pages and cover-art management
 - Better Jellyfin playback handoff and collections
 - Optional remote game streaming from a PC you control
+
+
+## Internet Archive show catalog
+
+- The **Shows** section is seeded with the item identifier `the-office-us_202611` and embeds `https://archive.org/embed/the-office-us_202611` in the NEXUS player.
+- The Internet Archive player supplies its own playlist and previous/next controls when available; NEXUS displays that player rather than trying to control its episode navigation.
+- Use **Add show** to enter a title and an Internet Archive `/details/` or `/embed/` URL, or a bare item identifier. The form accepts only archive.org item links.
+- Only add items you own or are authorized to make publicly available. An accessible item page does not by itself establish permission to redistribute or publicly stream the material.
+- GitHub Pages is static. The seeded show appears for every site visitor, but shows added through the on-page form are saved in that visitor's browser only. To publish another show for all visitors, add its entry to the site's shared catalog in the repository or connect a backend-backed catalog.
