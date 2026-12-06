@@ -54,9 +54,9 @@ function renderMedia(){
 }
 function setView(view){
   document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
-  ["viewGames","viewMovies","viewDownloads"].forEach(id=>$(id).classList.add("hidden"));
-  $("continueSection").classList.toggle("hidden",view!=="home");$("downloadsSection").classList.toggle("hidden",view!=="home");
-  if(view==="games")$("viewGames").classList.remove("hidden");if(view==="movies")$("viewMovies").classList.remove("hidden");if(view==="downloads")$("viewDownloads").classList.remove("hidden");
+  ["viewGames","viewShows","viewMovies","viewDownloads"].forEach(id=>$(id).classList.add("hidden"));
+  $("continueSection").classList.toggle("hidden",view!=="home");$("showsHomeSection").classList.toggle("hidden",view!=="home");$("downloadsSection").classList.toggle("hidden",view!=="home");
+  if(view==="games")$("viewGames").classList.remove("hidden");if(view==="shows")$("viewShows").classList.remove("hidden");if(view==="movies")$("viewMovies").classList.remove("hidden");if(view==="downloads")$("viewDownloads").classList.remove("hidden");
   if(view!=="home")document.querySelector("main").scrollIntoView({behavior:"smooth"});
 }
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
