@@ -29,3 +29,26 @@
 .search-result{display:block;width:100%;text-align:left;background:transparent;border:0;cursor:pointer}
 .search-result:hover{background:#242331}
 @media(max-width:560px){.archive-player{padding:12px}.archive-player-heading{align-items:flex-start;flex-direction:column}.archive-player-frame,.archive-player-frame iframe{min-height:210px}}
+
+/* Full-page navigation views */
+.page-view{padding-top:116px;min-height:78vh;margin-top:0}
+.page-banner{position:relative;overflow:hidden;margin-bottom:32px;padding:30px 34px;border:1px solid #343044;border-radius:14px;background:linear-gradient(110deg,#201936 0%,#131522 60%,#10141d 100%)}
+.page-banner:after{content:"";position:absolute;width:280px;height:280px;right:4%;top:-145px;border-radius:50%;background:#8c5cff24;filter:blur(16px);pointer-events:none}
+.page-banner h1{position:relative;z-index:1;font-size:clamp(34px,4vw,52px);letter-spacing:-2px;margin:10px 0}
+.page-banner p{position:relative;z-index:1;margin:0;color:#b4b5c3;font-size:13px;line-height:1.7;max-width:620px}
+.page-view-games .page-banner{background:linear-gradient(110deg,#202642,#151728 58%,#10141d)}
+.page-view-games .page-banner:after{background:#53d6e324}
+.page-view-movies .page-banner{background:linear-gradient(110deg,#30213c,#1c1728 58%,#10141d)}
+.page-view-movies .page-banner:after{background:#c06bff24}
+.page-view-shows .page-banner{background:linear-gradient(110deg,#172e37,#171d2d 58%,#10141d)}
+.page-view-shows .page-banner:after{background:#4dd8e824}
+.page-view-downloads .page-banner{background:linear-gradient(110deg,#30271b,#1d1a23 58%,#10141d)}
+.page-view-downloads .page-banner:after{background:#d7a64a20}
+.page-view>.section-heading{margin-bottom:22px}
+.page-view .card-row{row-gap:20px}
+@media(max-width:560px){
+  .page-view{padding-top:120px}
+  .page-banner{padding:24px 20px;margin-bottom:25px}
+  .page-banner h1{font-size:34px}
+  .page-banner p{font-size:12px}
+}
