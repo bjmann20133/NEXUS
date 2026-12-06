@@ -38,8 +38,8 @@
   }
   function setView(view){
     document.querySelectorAll(".nav-link").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
+    $("homePage").classList.toggle("hidden",view!=="home");
     ["viewGames","viewMovies","viewShows","viewDownloads"].forEach(id=>$(id).classList.add("hidden"));
-    ["homeGamesSection","homeShowsSection","homeMoviesSection","downloadsSection"].forEach(id=>$(id).classList.toggle("hidden",view!=="home"));
     if(view==="games")$("viewGames").classList.remove("hidden");
     if(view==="movies")$("viewMovies").classList.remove("hidden");
     if(view==="shows")$("viewShows").classList.remove("hidden");
