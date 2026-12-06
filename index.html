@@ -18,6 +18,7 @@
     <nav class="main-nav" aria-label="Main navigation">
       <button class="nav-link active" data-view="home">Home</button>
       <button class="nav-link" data-view="games">Games</button>
+      <button class="nav-link" data-view="shows">Shows</button>
       <button class="nav-link" data-view="movies">Movies &amp; TV</button>
       <button class="nav-link" data-view="downloads">Downloads</button>
     </nav>
@@ -56,6 +57,11 @@
       <div class="card-row" id="featuredGames"></div>
     </section>
 
+    <section class="content-section" id="showsHomeSection">
+      <div class="section-heading"><div><div class="section-kicker">SERIES TO WATCH</div><h2>Shows on NEXUS</h2></div><button class="see-all" data-view="shows">Browse shows <span>→</span></button></div>
+      <div class="card-row" id="featuredShows"></div>
+    </section>
+
     <section class="content-section">
       <div class="section-heading"><div><div class="section-kicker">YOUR PERSONAL COLLECTION</div><h2>Movies &amp; series</h2></div><button class="see-all" data-view="movies">Open library <span>→</span></button></div>
       <div class="media-empty" id="mediaEmpty"><div class="empty-symbol">▤</div><div><h3>Your library is waiting</h3><p>Connect your Jellyfin server to browse your movies and shows here.</p></div><button class="btn btn-outline" id="connectMedia">Connect server</button></div>
@@ -68,6 +74,17 @@
     </section>
 
     <section class="content-section hidden" id="viewGames"><div class="section-heading"><div><div class="section-kicker">PLAY SOMETHING NEW</div><h2>All games</h2></div><button class="btn btn-outline" id="addGame">＋ Add game</button></div><div class="card-row wrap" id="allGames"></div></section>
+    <section class="content-section hidden" id="viewShows">
+      <div class="section-heading"><div><div class="section-kicker">INTERNET ARCHIVE COLLECTION</div><h2>Shows</h2></div><button class="btn btn-outline" id="addShow">＋ Add show</button></div>
+      <div class="show-player hidden" id="showPlayerSection">
+        <div class="show-player-heading"><div><div class="section-kicker">NOW PLAYING</div><h2 id="showPlayerTitle">Choose a show</h2><p id="showPlayerDescription" class="show-player-description"></p></div><button class="btn btn-outline" id="closeShowPlayer">Close player</button></div>
+        <div class="show-player-frame"><iframe id="showPlayer" title="Internet Archive show player" allow="fullscreen; autoplay" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <p class="player-note">Episode navigation and playlist controls are provided by the Internet Archive player.</p>
+      </div>
+      <div class="card-row wrap" id="allShows"></div>
+      <div class="media-empty hidden" id="showsEmpty"><div class="empty-symbol">▶</div><div><h3>No shows added yet</h3><p>Add an Internet Archive item that you own or are authorized to make publicly available.</p></div></div>
+      <p class="catalog-note">Shows added here are saved in this browser only. To make a new show appear for every visitor, its catalog entry must also be published to the NEXUS website.</p>
+    </section>
     <section class="content-section hidden" id="viewMovies"><div class="section-heading"><div><div class="section-kicker">STREAM FROM YOUR SERVER</div><h2>Movies &amp; TV</h2></div></div><div class="media-empty" id="moviesEmpty"><div class="empty-symbol">▤</div><div><h3>Connect your Jellyfin library</h3><p>Use Settings to enter your server address and API key. Your media stays on your server.</p></div><button class="btn btn-outline" id="connectMedia2">Connect server</button></div><div class="card-row wrap hidden" id="allMedia"></div></section>
     <section class="content-section hidden" id="viewDownloads"><div class="section-heading"><div><div class="section-kicker">INSTALLER VAULT</div><h2>Downloads</h2></div><button class="btn btn-outline" id="addDownload2">＋ Add download</button></div><div class="download-list" id="downloadList"></div></section>
   </main>
@@ -90,6 +107,7 @@
   </div>
 
   <div class="modal-backdrop hidden" id="gameModal"><section class="modal"><button class="modal-close" data-close>×</button><div class="section-kicker">ADD TO YOUR LIBRARY</div><h2>Add a game</h2><label>Game title<input id="gameTitle" placeholder="Game name"></label><label>Short description<input id="gameDesc" placeholder="A quick description"></label><label>Cover image URL<input id="gameImage" placeholder="https://..."></label><label>Game type<select id="gameType"><option value="windows">Windows game / download</option><option value="browser">Browser-playable game</option></select></label><label>Game or download URL<input id="gameUrl" placeholder="https://..."></label><div class="modal-actions"><button class="btn btn-outline" data-close>Cancel</button><button class="btn btn-primary" id="saveGame">Add game</button></div></section></div>
+  <div class="modal-backdrop hidden" id="showModal"><section class="modal"><button class="modal-close" data-close aria-label="Close">×</button><div class="section-kicker">ADD TO YOUR WATCHLIST</div><h2>Add a show</h2><p class="modal-intro">Paste an Internet Archive item link, embed link, or the official iframe code.</p><label>Show title<input id="showTitle" placeholder="Show name"></label><label>Internet Archive link or iframe<input id="showArchiveUrl" placeholder="https://archive.org/details/item-id"></label><label>Description <span class="optional">(optional)</span><input id="showDescription" placeholder="A short description"></label><label>Cover image URL <span class="optional">(optional)</span><input id="showImage" placeholder="https://..."></label><p class="tiny-note">Only add items you own or have permission to share publicly. New entries are saved in this browser; publishing them for everyone requires updating the shared site catalog.</p><div class="modal-actions"><button class="btn btn-outline" data-close>Cancel</button><button class="btn btn-primary" id="saveShow">Add show</button></div></section></div>
   <div class="modal-backdrop hidden" id="downloadModal"><section class="modal"><button class="modal-close" data-close>×</button><div class="section-kicker">ADD A DOWNLOAD</div><h2>New download</h2><label>Title<input id="downloadTitle" placeholder="Game title"></label><label>File type<select id="downloadType"><option>.zip</option><option>.rar</option><option>.7z</option><option>.exe</option><option>Other</option></select></label><label>Download URL<input id="downloadUrl" placeholder="https://..."></label><label>Notes<input id="downloadNotes" placeholder="Version, source, install notes"></label><div class="modal-actions"><button class="btn btn-outline" data-close>Cancel</button><button class="btn btn-primary" id="saveDownload">Save download</button></div></section></div>
 
   <div class="search-panel hidden" id="searchPanel"><input id="searchInput" placeholder="Search games and downloads..." autocomplete="off"><button id="searchClose">×</button><div id="searchResults"></div></div>
