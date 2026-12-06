@@ -1,10 +1,10 @@
 # NEXUS
 
-A dark, cinematic entertainment hub for browser games, Windows game downloads, and Internet Archive movies and shows.
+A dark, cinematic entertainment hub with separate Home, Games, Movies, Shows, and Downloads page views. Movies and shows use Internet Archive embedded playback.
 
 ## Current features
 
-- Responsive Netflix-inspired homepage and navigation
+- Responsive Netflix-inspired interface with distinct Home, Games, Movies, Shows, and Downloads pages
 - Games catalog with browser-game and Windows-game entries
 - Download vault for authorized game installers and archives
 - Movies and Shows catalogs using the official Internet Archive embedded player
