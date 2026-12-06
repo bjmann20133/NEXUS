@@ -1,60 +1,49 @@
 # NEXUS
 
-A dark, cinematic entertainment hub for organizing browser games, Windows game downloads, and a personal Jellyfin library.
+A dark, cinematic entertainment hub for browser games, Windows game downloads, and Internet Archive movies and shows.
 
-## Current starter build
+## Current features
 
 - Responsive Netflix-inspired homepage and navigation
-- Personal game catalog with browser-game and Windows-game entries
+- Games catalog with browser-game and Windows-game entries
 - Download vault for authorized game installers and archives
-- Jellyfin connection settings and media-library browsing
-- Search across games and saved downloads
-- Browser-local settings and catalog storage
+- Movies and Shows catalogs using the official Internet Archive embedded player
+- Archive playback inside NEXUS, including the Archive player's own playlist and previous/next controls when available
+- Add movie and show forms that accept an Internet Archive item URL, embed URL, iframe code, or item identifier
+- Search across games, movies, shows, and downloads
 
 ## Publish with GitHub Pages
 
-1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/ (root)**, then Save.
-4. Wait for GitHub Pages to publish the site. The public URL will appear in the Pages settings.
+1. Open repository Settings → Pages.
+2. Under Build and deployment, choose Deploy from a branch.
+3. Select branch main and folder / (root), then Save.
+4. Wait for GitHub Pages to publish the site.
 
-## Connect Jellyfin
+## Add an Internet Archive movie or show
 
-1. Open NEXUS and select the gear icon.
-2. Enter your Jellyfin server URL, such as `https://media.example.com` or `http://192.168.1.20:8096`.
-3. Create an API key in Jellyfin Dashboard → Advanced → API Keys and paste it into NEXUS.
-4. Save the connection.
+1. Open the Movies or Shows section.
+2. Click Add movie or Add show.
+3. Enter a title.
+4. Paste the Internet Archive item link (for example, https://archive.org/details/ITEM_ID), embed link (https://archive.org/embed/ITEM_ID), the iframe code from Archive's Share → Embed option, or just the item identifier.
+5. Optionally add a description and poster image URL, then save.
+6. Select Watch now to load the Archive player inside NEXUS. The Internet Archive player handles its own playback and episode navigation.
 
-The browser must be able to reach the Jellyfin server. If NEXUS and Jellyfin are on different origins, configure Jellyfin/reverse-proxy CORS to allow the NEXUS site origin. Use HTTPS for remote access.
+The starter Shows collection includes the Archive item identifier the-office-us_202611, using the embed URL https://archive.org/embed/the-office-us_202611.
 
-**Security:** The API key is stored in the current browser's local storage. Do not enter a privileged administrator key on a shared or untrusted device. Each visitor configures their own connection; NEXUS does not publish your key in the repository.
+**Copyright and permissions:** Only add items you own or are authorized to make publicly available. The fact that an Internet Archive item page is visible or playable does not automatically establish permission to redistribute or publicly stream its contents. NEXUS embeds the Archive player; it does not copy or host the video files.
 
-## Important limitations
+## Important GitHub Pages limitation
 
-- GitHub Pages hosts static files only. It does not run a private backend, database, authentication service, or game server.
-- The starter catalog is stored in the visitor's browser, not shared between visitors. A future shared catalog/admin system needs a backend and authentication.
-- NEXUS does not host copyrighted game files. Add only download links for games and files you own or are authorized to distribute.
-- A Windows `.exe`, `.rar`, `.7z`, or `.zip` archive is not a browser game. Download the archive, extract it on Windows, and run the game locally. Browser play requires a game built for HTML5/WebAssembly or a separate streaming solution.
-- Jellyfin playback is opened in the Jellyfin web app; this starter does not proxy or re-host media.
+GitHub Pages serves static files and does not provide a shared database or backend. Movies and shows added through the on-page forms are saved in the current visitor's browser only. To make a new title appear for every visitor, its entry must be added to the shared catalog in the repository (or NEXUS must be connected to a backend-backed catalog).
+
+## Games and downloads
+
+- Add only game download links for files you own or are authorized to distribute.
+- A Windows .exe, .rar, .7z, or .zip archive is not a browser game. Download and extract Windows games locally; browser play requires HTML5/WebAssembly or a separate authorized streaming service.
 
 ## Project files
 
-- `index.html` — page structure
-- `styles.css` — responsive visual design
-- `app.js` — catalog, browser storage, search, and Jellyfin integration
-
-## Roadmap
-
-- Shared catalog and admin accounts backed by a secure service
-- Richer game detail pages and cover-art management
-- Better Jellyfin playback handoff and collections
-- Optional remote game streaming from a PC you control
-
-
-## Internet Archive show catalog
-
-- The **Shows** section is seeded with the item identifier `the-office-us_202611` and embeds `https://archive.org/embed/the-office-us_202611` in the NEXUS player.
-- The Internet Archive player supplies its own playlist and previous/next controls when available; NEXUS displays that player rather than trying to control its episode navigation.
-- Use **Add show** to enter a title and an Internet Archive `/details/` or `/embed/` URL, or a bare item identifier. The form accepts only archive.org item links.
-- Only add items you own or are authorized to make publicly available. An accessible item page does not by itself establish permission to redistribute or publicly stream the material.
-- GitHub Pages is static. The seeded show appears for every site visitor, but shows added through the on-page form are saved in that visitor's browser only. To publish another show for all visitors, add its entry to the site's shared catalog in the repository or connect a backend-backed catalog.
+- index.html — page structure, sections, and add-item forms
+- styles.css — responsive visual design
+- app.js — navigation, games, downloads, and search
+- archive-catalog.js — Internet Archive movie/show catalog and embedded playback
