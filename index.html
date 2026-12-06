@@ -14,7 +14,7 @@
 <body>
   <div class="ambient"></div>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="NEXUS home"><span class="brand-mark">N</span><span>NEXUS</span></a>
+    <a class="brand" href="#" data-view="home" aria-label="NEXUS home"><span class="brand-mark">N</span><span>NEXUS</span></a>
     <nav class="main-nav" aria-label="Main navigation">
       <button class="nav-link active" data-view="home">Home</button>
       <button class="nav-link" data-view="games">Games</button>
@@ -29,6 +29,7 @@
   </header>
 
   <main>
+    <div id="homePage">
     <section class="hero" id="hero">
       <div class="hero-content">
         <div class="eyebrow"><span class="pulse"></span> YOUR ENTERTAINMENT HUB</div>
@@ -71,12 +72,16 @@
       <div class="download-callout"><div class="download-icon">⇩</div><div><h3>Your games, your way.</h3><p>Add links to game installers and archives you own or are authorized to download. Windows games still need to be extracted and run on your PC.</p></div><button class="btn btn-outline" id="addDownload">＋ Add a download</button></div>
     </section>
 
-    <section class="content-section hidden" id="viewGames">
+    </div>
+
+    <section class="content-section hidden page-view page-view-games" id="viewGames">
+      <div class="page-banner"><div class="section-kicker">NEXUS ARCADE</div><h1>Find your next <span>game.</span></h1><p>Browse browser-playable games and Windows titles in your collection.</p></div>
       <div class="section-heading"><div><div class="section-kicker">PLAY SOMETHING NEW</div><h2>All games</h2></div><button class="btn btn-outline" id="addGame">＋ Add game</button></div>
       <div class="card-row wrap" id="allGames"></div>
     </section>
 
-    <section class="content-section hidden" id="viewMovies">
+    <section class="content-section hidden page-view page-view-movies" id="viewMovies">
+      <div class="page-banner"><div class="section-kicker">THE NEXUS CINEMA</div><h1>Movies worth <span>watching.</span></h1><p>Explore films available through Internet Archive’s embedded player.</p></div>
       <div class="section-heading"><div><div class="section-kicker">INTERNET ARCHIVE COLLECTION</div><h2>Movies</h2></div><button class="btn btn-outline" id="addMovie">＋ Add movie</button></div>
       <div class="archive-player hidden" id="moviePlayerSection">
         <div class="archive-player-heading"><div><div class="section-kicker">NOW PLAYING</div><h2 id="moviePlayerTitle">Choose a movie</h2><p id="moviePlayerDescription" class="archive-player-description"></p></div><button class="btn btn-outline" id="closeMoviePlayer">Close player</button></div>
@@ -87,7 +92,8 @@
       <div class="media-empty hidden" id="moviesEmpty"><div class="empty-symbol">▶</div><div><h3>No movies added yet</h3><p>Add a public Internet Archive item that you own or are authorized to share.</p></div></div>
     </section>
 
-    <section class="content-section hidden" id="viewShows">
+    <section class="content-section hidden page-view page-view-shows" id="viewShows">
+      <div class="page-banner"><div class="section-kicker">YOUR SERIES LIBRARY</div><h1>One more <span>episode.</span></h1><p>Open a show and use the Archive player’s built-in playlist and next-episode controls.</p></div>
       <div class="section-heading"><div><div class="section-kicker">INTERNET ARCHIVE COLLECTION</div><h2>Shows</h2></div><button class="btn btn-outline" id="addShow">＋ Add show</button></div>
       <div class="archive-player hidden" id="showPlayerSection">
         <div class="archive-player-heading"><div><div class="section-kicker">NOW PLAYING</div><h2 id="showPlayerTitle">Choose a show</h2><p id="showPlayerDescription" class="archive-player-description"></p></div><button class="btn btn-outline" id="closeShowPlayer">Close player</button></div>
@@ -98,13 +104,14 @@
       <div class="media-empty hidden" id="showsEmpty"><div class="empty-symbol">▶</div><div><h3>No shows added yet</h3><p>Add an Internet Archive item that you own or are authorized to make publicly available.</p></div></div>
     </section>
 
-    <section class="content-section hidden" id="viewDownloads">
+    <section class="content-section hidden page-view page-view-downloads" id="viewDownloads">
+      <div class="page-banner"><div class="section-kicker">YOUR COLLECTION</div><h1>Downloads <span>vault.</span></h1><p>Keep your authorized game installers and archives organized.</p></div>
       <div class="section-heading"><div><div class="section-kicker">INSTALLER VAULT</div><h2>Downloads</h2></div><button class="btn btn-outline" id="addDownload2">＋ Add download</button></div>
       <div class="download-list" id="downloadList"></div>
     </section>
   </main>
 
-  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">N</span><span>NEXUS</span></a><span>One universe. Endless possibilities.</span><span class="footer-version">BUILD 0.2.0</span></footer>
+  <footer><a class="brand footer-brand" href="#" data-view="home"><span class="brand-mark">N</span><span>NEXUS</span></a><span>One universe. Endless possibilities.</span><span class="footer-version">BUILD 0.2.0</span></footer>
 
   <div class="modal-backdrop hidden" id="gameModal"><section class="modal"><button class="modal-close" data-close aria-label="Close">×</button><div class="section-kicker">ADD TO YOUR LIBRARY</div><h2>Add a game</h2><label>Game title<input id="gameTitle" placeholder="Game name"></label><label>Short description<input id="gameDesc" placeholder="A quick description"></label><label>Cover image URL<input id="gameImage" placeholder="https://..."></label><label>Game type<select id="gameType"><option value="windows">Windows game / download</option><option value="browser">Browser-playable game</option></select></label><label>Game or download URL<input id="gameUrl" placeholder="https://..."></label><div class="modal-actions"><button class="btn btn-outline" data-close>Cancel</button><button class="btn btn-primary" id="saveGame">Add game</button></div></section></div>
 
