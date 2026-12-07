@@ -1,7 +1,7 @@
 (function(){
   "use strict";
   const $=id=>document.getElementById(id);
-  const DEFAULT_SHOWS=[{title:"The Office",description:"Internet Archive series playlist",identifier:"the-office-us_202611",image:""}];
+  const DEFAULT_SHOWS=[{title:"The Office",description:"Internet Archive series playlist",identifier:"the-office-us_202611",image:""},{title:"Lanterns",description:"Internet Archive series playlist",identifier:"lanterns_202612",image:""}];
   let movies=[],shows=[];
   function escapeHtml(value){return String(value==null?"":value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
   function safeImage(value){try{const parsed=new URL(String(value||""));return ["http:","https:"].includes(parsed.protocol)?parsed.href:"";}catch{return "";}}
@@ -88,7 +88,9 @@
   $("closeMoviePlayer").addEventListener("click",()=>closePlayer("movies"));
   $("closeShowPlayer").addEventListener("click",()=>closePlayer("shows"));
   movies=loadCollection("nexus.movies",[]);
-  shows=loadCollection("nexus.shows",DEFAULT_SHOWS);
+  shows=loadCollection("nexus.shows",[]);
+  const savedIds=new Set(shows.map(item=>item.identifier));
+  DEFAULT_SHOWS.forEach(item=>{if(!savedIds.has(item.identifier))shows.push(item);});
   render();
   window.NEXUS_ARCHIVE={
     open:open,
