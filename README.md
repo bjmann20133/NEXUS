@@ -28,7 +28,7 @@ A dark, cinematic entertainment hub with separate Home, Games, Movies, Shows, an
 5. Optionally add a description and poster image URL, then save.
 6. Select Watch now to load the Archive player inside NEXUS. The Internet Archive player handles its own playback and episode navigation.
 
-The starter Shows collection includes the Archive item identifier the-office-us_202611, using the embed URL https://archive.org/embed/the-office-us_202611.
+The starter Shows collection includes The Office (item identifier `the-office-us_202611`) and Lanterns (item identifier `lanterns_202612`). Their embed URLs are `https://archive.org/embed/the-office-us_202611` and `https://archive.org/embed/lanterns_202612`.
 
 **Copyright and permissions:** Only add items you own or are authorized to make publicly available. The fact that an Internet Archive item page is visible or playable does not automatically establish permission to redistribute or publicly stream its contents. NEXUS embeds the Archive player; it does not copy or host the video files.
 
