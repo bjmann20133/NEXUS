@@ -106,13 +106,35 @@
     </section>
 
     <section class="content-section hidden page-view page-view-player" id="viewPlayer">
-      <div class="page-banner"><div class="section-kicker">NEXUS UNIVERSAL PLAYER</div><h1>Play it <span>here.</span></h1><p>Select a movie or show, copy its Internet Archive embed link, then paste it into the player below.</p></div>
-      <div class="player-link-box">
-        <label for="currentArchiveLink">Selected video embed link</label>
-        <div class="player-link-row"><input id="currentArchiveLink" type="url" readonly placeholder="Choose a movie or show first"><button class="btn btn-primary" id="copyCurrentArchiveLink">Copy link</button></div>
+      <div class="page-banner"><div class="section-kicker">NEXUS UNIVERSAL PLAYER</div><h1>Archive <span>Deck.</span></h1><p>Play Internet Archive movies, shows, music, and recordings right inside NEXUS. Paste an Archive link or item ID to get started.</p></div>
+      <form class="nexus-player-form" id="nexusArchiveForm">
+        <label class="sr-only" for="nexusArchiveInput">Internet Archive link or item ID</label>
+        <input id="nexusArchiveInput" type="text" value="his_girl_friday" placeholder="https://archive.org/details/… or item ID" autocomplete="off">
+        <button class="btn btn-primary" type="submit">Load item</button>
+      </form>
+      <div class="nexus-player-samples"><span>TRY:</span><button type="button" data-archive-sample="his_girl_friday">His Girl Friday</button><button type="button" data-archive-sample="gd1977-05-08.shure57.stevenson.29303.flac16">Grateful Dead · Cornell '77</button><button type="button" data-archive-sample="OTRR_Dimension_X_Singles">Dimension X radio</button></div>
+      <div class="nexus-player-layout">
+        <div class="nexus-player-screen" id="nexusArchiveScreen"><iframe id="nexusArchiveFrame" title="NEXUS Internet Archive player" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+        <aside class="nexus-player-sidebar">
+          <div class="nexus-player-meta">
+            <div class="section-kicker">NOW LOADED</div>
+            <h2 id="nexusArchiveTitle">His Girl Friday</h2>
+            <p id="nexusArchiveCreator"></p>
+            <div class="nexus-player-meta-tags" id="nexusArchiveTags"></div>
+            <p class="nexus-player-description" id="nexusArchiveDescription">Loading Archive item details…</p>
+            <a id="nexusArchiveDetails" href="https://archive.org/details/his_girl_friday" target="_blank" rel="noopener">View on Internet Archive ↗</a>
+          </div>
+          <div class="nexus-player-settings">
+            <label><input id="nexusArchivePlaylist" type="checkbox" checked> Show playlist</label>
+            <label><input id="nexusArchiveAutoplay" type="checkbox"> Autoplay</label>
+          </div>
+        </aside>
       </div>
-      <div class="archive-webapp-frame"><iframe id="externalEmbedPlayer" title="NEXUS embedded video player" src="https://archive-playback-parlor.lovable.app/" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-      <p class="player-fallback" id="playerLinkStatus">After selecting a title, paste the copied embed link into the player below.</p><div class="player-fallback"><span>Having trouble loading the player inside NEXUS?</span><a href="https://archive-playback-parlor.lovable.app/" target="_blank" rel="noopener">Open the player in a new tab ↗</a></div>
+      <section class="nexus-embed-panel">
+        <div class="nexus-embed-heading"><div><div class="section-kicker">SHARE OR REUSE</div><h2>Embed code</h2></div><button class="btn btn-outline" id="copyNexusEmbedCode" type="button">Copy code</button></div>
+        <textarea id="nexusEmbedCode" readonly aria-label="Internet Archive embed code"></textarea>
+      </section>
+      <p class="nexus-player-status" id="nexusPlayerStatus" role="status">Loading the selected Archive item…</p>
     </section>
 
     <section class="content-section hidden page-view page-view-downloads" id="viewDownloads">
@@ -135,6 +157,7 @@
   <div class="search-panel hidden" id="searchPanel"><input id="searchInput" placeholder="Search games, movies, shows, and downloads..." autocomplete="off"><button id="searchClose" aria-label="Close search">×</button><div id="searchResults"></div></div>
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
+  <script src="nexus-player.js"></script>
   <script src="archive-catalog.js"></script>
 </body>
 </html>
