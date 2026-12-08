@@ -52,3 +52,7 @@
   .page-banner h1{font-size:34px}
   .page-banner p{font-size:12px}
 }
+
+.archive-player-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.archive-external-link{text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+@media(max-width:560px){.archive-player-actions{width:100%}.archive-player-actions .btn{font-size:11px;padding:11px 12px}}
