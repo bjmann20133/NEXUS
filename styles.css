@@ -87,7 +87,11 @@
 .nexus-embed-panel textarea{display:block;width:100%;min-height:74px;resize:vertical;padding:12px;background:#090a10;border:1px solid #343646;border-radius:7px;color:#c7b5ff;font:10px/1.6 Consolas,monospace}
 .nexus-player-status{font-size:10px;color:var(--muted);padding:10px 2px}
 @media(max-width:850px){.nexus-player-layout{grid-template-columns:1fr}.nexus-player-sidebar{display:grid;grid-template-columns:1fr 1fr}}
+/* Archive card action row */
+.archive-card-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.archive-card-actions .text-button{margin-left:0;font-size:10px;padding:5px 0}
 @media(max-width:560px){
+ .archive-card-actions{align-items:flex-start}
  .nexus-player-form{flex-direction:column}
  .nexus-player-form .btn{width:100%}
  .nexus-player-screen,.nexus-player-screen iframe{min-height:260px}
