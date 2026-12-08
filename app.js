@@ -88,12 +88,6 @@
     ].filter(item=>item.title.toLowerCase().includes(query));
     $("searchResults").innerHTML=query?(items.map(item=>'<button class="search-result" data-search-type="'+escapeHtml(item.type)+'" data-search-index="'+item.index+'">'+escapeHtml(item.title)+' <span class="optional">· '+escapeHtml(item.kind)+'</span></button>').join("")||'<div class="search-result">No matches found.</div>'):"";
   });
-  $("copyCurrentArchiveLink").addEventListener("click",async()=>{
-    const input=$("currentArchiveLink");
-    if(!input.value){toast("Choose a movie or show first.");return;}
-    try{await navigator.clipboard.writeText(input.value);$("playerLinkStatus").textContent="Link copied. Paste it into the embedded player below.";toast("Embed link copied.");}
-    catch{input.focus();input.select();$("playerLinkStatus").textContent="Automatic copy was blocked. Copy the selected link above, then paste it into the player.";toast("Link selected. Copy it, then paste it into the player.");}
-  });
   $("searchResults").addEventListener("click",event=>{
     const button=event.target.closest("[data-search-type]");
     if(!button)return;
