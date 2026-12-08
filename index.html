@@ -20,6 +20,7 @@
       <button class="nav-link" data-view="games">Games</button>
       <button class="nav-link" data-view="movies">Movies</button>
       <button class="nav-link" data-view="shows">Shows</button>
+      <button class="nav-link" data-view="player">Player</button>
       <button class="nav-link" data-view="downloads">Downloads</button>
     </nav>
     <div class="top-actions">
@@ -102,6 +103,16 @@
       </div>
       <div class="card-row wrap" id="allShows"></div>
       <div class="media-empty hidden" id="showsEmpty"><div class="empty-symbol">▶</div><div><h3>No shows added yet</h3><p>Add an Internet Archive item that you own or are authorized to make publicly available.</p></div></div>
+    </section>
+
+    <section class="content-section hidden page-view page-view-player" id="viewPlayer">
+      <div class="page-banner"><div class="section-kicker">NEXUS UNIVERSAL PLAYER</div><h1>Play it <span>here.</span></h1><p>Select a movie or show, copy its Internet Archive embed link, then paste it into the player below.</p></div>
+      <div class="player-link-box">
+        <label for="currentArchiveLink">Selected video embed link</label>
+        <div class="player-link-row"><input id="currentArchiveLink" type="url" readonly placeholder="Choose a movie or show first"><button class="btn btn-primary" id="copyCurrentArchiveLink">Copy link</button></div>
+      </div>
+      <div class="archive-webapp-frame"><iframe id="externalEmbedPlayer" title="NEXUS embedded video player" src="https://github-website-embed-q2ip.bolt.host" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="player-fallback"><span>Having trouble loading the player inside NEXUS?</span><a href="https://github-website-embed-q2ip.bolt.host" target="_blank" rel="noopener">Open the player in a new tab ↗</a></div>
     </section>
 
     <section class="content-section hidden page-view page-view-downloads" id="viewDownloads">
