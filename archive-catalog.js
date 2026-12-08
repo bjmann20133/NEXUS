@@ -32,7 +32,7 @@
     const image=safeImage(item.image);
     const artwork=image?' style="background-image:linear-gradient(#08081222,#08081299),url(\''+escapeHtml(image)+'\');background-size:cover;background-position:center"':"";
     const label=type==="movies"?"MOVIE":"SERIES";
-    return '<article class="show-card"><div class="show-art"'+artwork+'><span>▶</span><small>INTERNET ARCHIVE</small></div><div class="game-info"><h3>'+escapeHtml(item.title)+'</h3><p>'+escapeHtml(item.description||(type==="movies"?"Watch this film using the Internet Archive player.":"Watch this series using the Internet Archive player."))+'</p><div class="card-meta"><span class="tag">'+label+'</span><button class="text-button" data-archive-type="'+type+'" data-archive-index="'+index+'">Watch now →</button></div></div></article>';
+    return '<article class="show-card"><div class="show-art"'+artwork+'><span>▶</span><small>INTERNET ARCHIVE</small></div><div class="game-info"><h3>'+escapeHtml(item.title)+'</h3><p>'+escapeHtml(item.description||(type==="movies"?"Watch this film using the Internet Archive player.":"Watch this series using the Internet Archive player."))+'</p><div class="archive-card-actions"><span class="tag">'+label+'</span><button class="text-button" data-send-player-type="'+type+'" data-send-player-index="'+index+'">Copy to Player</button><button class="text-button" data-archive-type="'+type+'" data-archive-index="'+index+'">Archive player ↗</button></div></div></article>';
   }
   function render(){
     const showCards=shows.map((item,index)=>cardMarkup(item,index,"shows")).join("");
@@ -44,6 +44,7 @@
     $("showsEmpty").classList.toggle("hidden",shows.length>0);
     $("moviesEmpty").classList.toggle("hidden",movies.length>0);
     document.querySelectorAll("[data-archive-type]").forEach(button=>button.addEventListener("click",()=>open(button.dataset.archiveType,Number(button.dataset.archiveIndex))));
+    document.querySelectorAll("[data-send-player-type]").forEach(button=>button.addEventListener("click",()=>sendToPlayer(button.dataset.sendPlayerType,Number(button.dataset.sendPlayerIndex))));
   }
   function open(type,index){
     const list=type==="movies"?movies:shows;
@@ -59,6 +60,23 @@
     if(externalLink)externalLink.href=archivePage;
     $(prefix+"PlayerSection").classList.remove("hidden");
     $(prefix+"PlayerSection").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  async function sendToPlayer(type,index){
+    const list=type==="movies"?movies:shows;
+    const item=list[index];
+    if(!item)return;
+    const link="https://archive.org/embed/"+encodeURIComponent(item.identifier);
+    const input=$("currentArchiveLink");
+    if(input)input.value=link;
+    if(typeof window.setView==="function")window.setView("player");
+    const status=$("playerLinkStatus");
+    try{
+      await navigator.clipboard.writeText(link);
+      if(status)status.textContent="Link copied. Paste it into the player below.";
+    }catch{
+      if(input){input.focus();input.select();}
+      if(status)status.textContent="Automatic copy was blocked. Copy the selected link above, then paste it into the player.";
+    }
   }
   function closePlayer(type){
     const prefix=type==="movies"?"movie":"show";
@@ -97,6 +115,7 @@
   render();
   window.NEXUS_ARCHIVE={
     open:open,
+    sendToPlayer:sendToPlayer,
     searchItems:function(){
       return [
         ...movies.map((item,index)=>({title:item.title,kind:"Movie",type:"movies",index:index})),
