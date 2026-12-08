@@ -46,7 +46,8 @@ GitHub Pages serves static files and does not provide a shared database or backe
 - index.html — page structure, sections, and add-item forms
 - styles.css — responsive visual design
 - app.js — navigation, games, downloads, and search
-- archive-catalog.js — Internet Archive movie/show catalog and embedded playback
+- archive-catalog.js — Internet Archive movie/show catalog and card actions
+- nexus-player.js — native NEXUS Archive Deck player, metadata, settings, and embed code
 
 ## Integrated NEXUS Archive Deck player
 
