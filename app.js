@@ -39,10 +39,11 @@
   function setView(view){
     document.querySelectorAll(".nav-link").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
     $("homePage").classList.toggle("hidden",view!=="home");
-    ["viewGames","viewMovies","viewShows","viewDownloads"].forEach(id=>$(id).classList.add("hidden"));
+    ["viewGames","viewMovies","viewShows","viewPlayer","viewDownloads"].forEach(id=>$(id).classList.add("hidden"));
     if(view==="games")$("viewGames").classList.remove("hidden");
     if(view==="movies")$("viewMovies").classList.remove("hidden");
     if(view==="shows")$("viewShows").classList.remove("hidden");
+    if(view==="player")$("viewPlayer").classList.remove("hidden");
     if(view==="downloads")$("viewDownloads").classList.remove("hidden");
     if(view!=="home")document.querySelector("main").scrollIntoView({behavior:"smooth",block:"start"});
   }
@@ -86,6 +87,12 @@
       ...(window.NEXUS_ARCHIVE?window.NEXUS_ARCHIVE.searchItems():[])
     ].filter(item=>item.title.toLowerCase().includes(query));
     $("searchResults").innerHTML=query?(items.map(item=>'<button class="search-result" data-search-type="'+escapeHtml(item.type)+'" data-search-index="'+item.index+'">'+escapeHtml(item.title)+' <span class="optional">· '+escapeHtml(item.kind)+'</span></button>').join("")||'<div class="search-result">No matches found.</div>'):"";
+  });
+  $("copyCurrentArchiveLink").addEventListener("click",async()=>{
+    const input=$("currentArchiveLink");
+    if(!input.value){toast("Choose a movie or show first.");return;}
+    try{await navigator.clipboard.writeText(input.value);toast("Embed link copied. Paste it into the player below.");}
+    catch{input.focus();input.select();toast("Link selected. Copy it, then paste it into the player below.");}
   });
   $("searchResults").addEventListener("click",event=>{
     const button=event.target.closest("[data-search-type]");
