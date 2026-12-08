@@ -91,15 +91,15 @@
   $("copyCurrentArchiveLink").addEventListener("click",async()=>{
     const input=$("currentArchiveLink");
     if(!input.value){toast("Choose a movie or show first.");return;}
-    try{await navigator.clipboard.writeText(input.value);toast("Embed link copied. Paste it into the player below.");}
-    catch{input.focus();input.select();toast("Link selected. Copy it, then paste it into the player below.");}
+    try{await navigator.clipboard.writeText(input.value);$("playerLinkStatus").textContent="Link copied. Paste it into the embedded player below.";toast("Embed link copied.");}
+    catch{input.focus();input.select();$("playerLinkStatus").textContent="Automatic copy was blocked. Copy the selected link above, then paste it into the player.";toast("Link selected. Copy it, then paste it into the player.");}
   });
   $("searchResults").addEventListener("click",event=>{
     const button=event.target.closest("[data-search-type]");
     if(!button)return;
     const type=button.dataset.searchType,index=Number(button.dataset.searchIndex);
     if(type==="movies"||type==="shows"){
-      if(window.NEXUS_ARCHIVE)window.NEXUS_ARCHIVE.open(type,index);
+      if(window.NEXUS_ARCHIVE)window.NEXUS_ARCHIVE.sendToPlayer(type,index);
     }else if(type==="games"){setView("games");}
     else if(type==="downloads"){setView("downloads");}
     $("searchPanel").classList.add("hidden");
