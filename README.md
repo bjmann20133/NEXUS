@@ -48,10 +48,10 @@ GitHub Pages serves static files and does not provide a shared database or backe
 - app.js — navigation, games, downloads, and search
 - archive-catalog.js — Internet Archive movie/show catalog and embedded playback
 
-## Embedded Bolt player
+## Embedded Lovable player
 
-- The **Player** page embeds the supplied Bolt-hosted player at `https://github-website-embed-q2ip.bolt.host` inside NEXUS.
+- The **Player** page embeds the supplied Lovable-hosted player at `https://archive-playback-parlor.lovable.app/` inside NEXUS.
 - Each movie/show card has **Copy to Player**. It copies that item's official Internet Archive embed URL, opens the Player page, and asks the visitor to paste the URL into the embedded app. The app is cross-origin, so NEXUS cannot safely type into its input automatically without a documented integration API from that app.
 - The **Archive player** action remains available as a direct fallback.
-- The Bolt app must permit being displayed in an iframe. If it sends an anti-embedding policy, use the Open player in a new tab fallback.
+- The Lovable app must permit being displayed in an iframe. If it sends an anti-embedding policy, use the Open player in a new tab fallback.
 - This integration does not bypass school or network filtering. If a network blocks Internet Archive or the upstream video host, a separate embedded UI cannot remove that block.
