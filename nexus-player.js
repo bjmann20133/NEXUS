@@ -12,18 +12,18 @@
 
   function parseId(value){
     let input=String(value||"").trim();
-    const iframe=input.match(/\\bsrc\\s*=\\s*(["'])(.*?)\\1/i);
+    const iframe=input.match(/\bsrc\s*=\s*(["'])(.*?)\1/i);
     if(iframe)input=iframe[2].trim();
-    const match=input.match(/(?:https?:\\/\\/)?(?:www\\.)?archive\\.org\\/(?:details|embed|download)\\/([^/?#\\s]+)/i);
+    const match=input.match(/(?:https?:\/\/)?(?:www\.)?archive\.org\/(?:details|embed|download)\/([^/?#\s]+)/i);
     if(match&&match[1]){try{input=decodeURIComponent(match[1]);}catch{return "";}}
-    else input=input.replace(/^\\/+|\\/+$/g,"");
+    else input=input.replace(/^\/+|\/+$/g,"");
     return /^[A-Za-z0-9._-]+$/.test(input)?input:"";
   }
   function cleanText(value,maxLength){
     const source=Array.isArray(value)?value.map(v=>String(v)).join(", "):String(value==null?"":value);
     const div=document.createElement("div");
     div.innerHTML=source;
-    return (div.textContent||div.innerText||"").replace(/\\s+/g," ").trim().slice(0,maxLength||500);
+    return (div.textContent||div.innerText||"").replace(/\s+/g," ").trim().slice(0,maxLength||500);
   }
   function mediaType(){
     const type=String(currentMeta&&currentMeta.mediatype||"").toLowerCase();
@@ -76,7 +76,7 @@
         $("nexusArchiveCreator").textContent=creator;
         $("nexusArchiveTags").textContent=[type,date.slice(0,10)].filter(Boolean).join(" · ").toUpperCase()||"INTERNET ARCHIVE";
         $("nexusArchiveDescription").textContent=description||fallbackDescription||"No description is available for this item.";
-        $("nexusPlayerStatus").textContent="Ready · "+($("nexusArchiveTitle").textContent);
+        $("nexusPlayerStatus").textContent="Ready · "+$("nexusArchiveTitle").textContent;
         renderPlayer();
       }
     }catch(error){
