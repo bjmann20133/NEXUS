@@ -53,7 +53,10 @@
     const prefix=type==="movies"?"movie":"show";
     $(prefix+"PlayerTitle").textContent=item.title;
     $(prefix+"PlayerDescription").textContent=item.description||"Playing from Internet Archive";
+    const archivePage="https://archive.org/details/"+encodeURIComponent(item.identifier);
     $(prefix+"Player").src="https://archive.org/embed/"+encodeURIComponent(item.identifier);
+    const externalLink=$(type==="movies"?"openMovieArchive":"openShowArchive");
+    if(externalLink)externalLink.href=archivePage;
     $(prefix+"PlayerSection").classList.remove("hidden");
     $(prefix+"PlayerSection").scrollIntoView({behavior:"smooth",block:"start"});
   }
